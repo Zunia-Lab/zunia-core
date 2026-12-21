@@ -114,7 +114,7 @@ jobs:
           fi
           npm publish --access public --provenance
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: zunialab-core-npm
           path: packages/npm
@@ -135,7 +135,7 @@ jobs:
         env:
           ANDROID_NDK_HOME: ${{ steps.setup-ndk.outputs.ndk-path }}
         run: ./scripts/build-native.sh
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: native-android
           path: dist/native/android-libs.tar.gz
@@ -151,7 +151,7 @@ jobs:
       - uses: Swatinem/rust-cache@v2
       - name: Build iOS
         run: ./scripts/build-native.sh
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: native-ios
           path: |
